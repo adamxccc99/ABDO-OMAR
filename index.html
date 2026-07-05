@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar & Abdelghani Shop</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff4a57;
+            --dark: #111;
+            --light: #f9f9f9;
+            --gray: #666;
+            --card-bg: #fff;
+            --sold: #888;
+            --just-sold: #ff9800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Language Switcher Styling */
+        .lang-bar {
+            background: var(--dark);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 5px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Header / Navigation */
+        header {
+            background: rgba(17, 17, 17, 0.95);
+            color: #fff;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        /* Process Section */
+        .process-container {
+            padding: 60px 5%;
+            text-align: center;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .step-card {
+            padding: 30px;
+            background: var(--light);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .step-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .step-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* Showroom / Cars Section */
+        .showroom {
+            padding: 60px 5%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .car-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Adjust badge positioning for RTL */
+        [dir="rtl"] .badge {
+            left: auto;
+            right: 15px;
+        }
+
+        .badge.sold {
+            background-color: var(--sold);
+        }
+
+        .badge.just-sold {
+            background-color: var(--just-sold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .car-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .car-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .car-details {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        /* RTL Adjustments for Arabic text alignment */
+        [dir="rtl"] text-align-right {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Selector Bar -->
+    <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" onclick="setLanguage('fr')">Français</button>
+        <button class="lang-btn" onclick="setLanguage('ar')">العربية</button>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo">O&A <span>SHOP</span></div>
+        <div id="nav-tagline" style="font-size: 0.9rem; color: #bbb;">Buy • Fix • Sell</div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section class="hero">
+        <h1 id="hero-title">Premium Revived Cars</h1>
+        <p id="hero-desc">We handpick local Moroccan cars, deeply clean them, repair every issue, and sell them back to you in showroom condition.</p>
+    </section>
+
+    <!-- Three Step Process Section -->
+    <section class="process-container">
+        <h2 id="title-process" class="section-title">How We Work</h2>
+        <div class="steps">
+            <div class="step-card">
+                <i class="fa-solid fa-car-side"></i>
+                <h3 id="step1-title">1. We Buy</h3>
+                <p id="step1-desc">We select trusted, popular basic models directly from local owners.</p>
+            </div>
+            <div class="step-card">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h3 id="step2-title">2. We Fix & Clean</h3>
+                <p id="step2-desc">Complete mechanical overhaul and professional deep detailing detailing inside out.</p>
+            </div>
+            <div class="step-card">
+                <i class="fa-solid fa-key"></i>
+                <h3 id="step3-title">3. We Resell</h3>
+                <p id="step3-desc">Get a reliable, like-new car at an unbeatable budget-friendly price.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Showroom Grid -->
+    <section class="showroom">
+        <h2 id="title-showroom" class="section-title">Current Inventory</h2>
+        
+        <div class="grid">
+            <!-- Car 1: Clio 5 (Just Sold) -->
+            <div class="car-card">
+                <span id="badge-justsold" class="badge just-sold">Just Sold out</span>
+                <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=600&q=80" alt="Renault Clio 5" class="car-img">
+                <div class="car-info">
+                    <div>
+                        <h3 class="car-title">Renault Clio 5</h3>
+                        <div class="car-details">
+                            <span><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+                            <span><i class="fa-solid fa-gauge"></i> 75,000 km</span>
+                        </div>
+                    </div>
+                    <div class="price">135,000 DH</div>
+                </div>
+            </div>
+
+            <!-- Car 2: Dacia Logan (Sold Out) -->
+            <div class="car-card">
+                <span class="badge sold btn-sold-text">Sold out</span>
+                <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80" alt="Dacia Logan" class="car-img">
+                <div class="car-info">
+                    <div>
+                        <h3 class="car-title">Dacia Logan</h3>
+                        <div class="car-details">
+                            <span><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+                            <span><i class="fa-solid fa-gauge"></i> 120,000 km</span>
+                        </div>
+                    </div>
+                    <div class="price">75,000 DH</div>
+                </div>
+            </div>
+
+            <!-- Car 3: Peugeot 208 (Sold Out) -->
+            <div class="car-card">
+                <span class="badge sold btn-sold-text">Sold out</span>
+                <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80" alt="Peugeot 208" class="car-img">
+                <div class="car-info">
+                    <div>
+                        <h3 class="car-title">Peugeot 208</h3>
+                        <div class="car-details">
+                            <span><i class="fa-solid fa-gas-pump"></i> Essence</span>
+                            <span><i class="fa-solid fa-gauge"></i> 90,000 km</span>
+                        </div>
+                    </div>
+                    <div class="price">98,000 DH</div>
+                </div>
+            </div>
+
+            <!-- Car 4: Fiat Uno (Sold Out) -->
+            <div class="car-card">
+                <span class="badge sold btn-sold-text">Sold out</span>
+                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=600&q=80" alt="Fiat Uno" class="car-img">
+                <div class="car-info">
+                    <div>
+                        <h3 class="car-title">Fiat Uno</h3>
+                        <div class="car-details">
+                            <span><i class="fa-solid fa-gas-pump"></i> Essence</span>
+                            <span><i class="fa-solid fa-gauge"></i> 190,000 km</span>
+                        </div>
+                    </div>
+                    <div class="price">22,000 DH</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Content -->
+    <footer>
+        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Omar & Abdelghani Shop</h3>
+        <p id="footer-text">© 2026 Omar & Abdelghani Shop. Reviving Moroccan daily drivers with quality care.</p>
+    </footer>
+
+    <!-- Translation Javascript Logic -->
+    <script>
+        const translations = {
+            en: {
+                dir: "ltr",
+                heroTitle: "Premium Revived Cars",
+                heroDesc: "We handpick local Moroccan cars, deeply clean them, repair every issue, and sell them back to you in showroom condition.",
+                titleProcess: "How We Work",
+                step1Title: "1. We Buy",
+                step1Desc: "We select trusted, popular basic models directly from local owners.",
+                step2Title: "2. We Fix & Clean",
+                step2Desc: "Complete mechanical overhaul and professional deep detailing inside out.",
+                step3Title: "3. We Resell",
+                step3Desc: "Get a reliable, like-new car at an unbeatable budget-friendly price.",
+                titleShowroom: "Current Inventory",
+                badgeJustSold: "Just Sold out",
+                badgeSold: "Sold out",
+                footerText: "© 2026 Omar & Abdelghani Shop. Reviving Moroccan daily drivers with quality care.",
+                tagline: "Buy • Clean • Fix • Sell"
+            },
+            fr: {
+                dir: "ltr",
+                heroTitle: "Des Voitures Remises à Neuf",
+                heroDesc: "Nous sélectionnons des voitures marocaines locales, les nettoyons en profondeur, réparons chaque problème et vous les revendons dans un état impeccable.",
+                titleProcess: "Notre Processus",
+                step1Title: "1. Nous Achetons",
+                step1Desc: "Nous sélectionnons des modèles de base populaires directement auprès de propriétaires locaux.",
+                step2Title: "2. Réparation & Nettoyage",
+                step2Desc: "Révision mécanique complète et nettoyage esthétique professionnel intérieur/extérieur.",
+                step3Title: "3. Nous Revendons",
+                step3Desc: "Repartez avec une voiture fiable, comme neuve, à un prix défiant toute concurrence.",
+                titleShowroom: "Notre Stock",
+                badgeJustSold: "Tout juste vendu",
+                badgeSold: "Vendu",
+                footerText: "© 2026 Omar & Abdelghani Shop. Des voitures quotidiennes marocaines restaurées avec soin.",
+                tagline: "Achat • Nettoyage • Réparation • Vente"
+            },
+            ar: {
+                dir: "rtl",
+                heroTitle: "سيارات مجددة بالكامل بجودة ممتازة",
+                heroDesc: "نختار السيارات المغربية المحلية بعناية، ننظفها تنظيفاً عميقاً، نصلح كل الأعطال، ثم نعيد بيعها لكم بحالة ممتازة.",
+                titleProcess: "كيف نعمل؟",
+                step1Title: "1. نشتري",
+                step1Desc: "نختار الموديلات الأساسية والشعبية الموثوقة مباشرة من أصحابها المحليين.",
+                step2Title: "2. نصلح وننظف",
+                step2Desc: "فحص ميكانيكي شامل وتجهيز وتنظيف احترافي للهيكل الداخلي والخارجي.",
+                step3Title: "3. نعيد البيع",
+                step3Desc: "احصل على سيارة موثوقة كأنها جديدة تماماً وبسعر اقتصادي لا يقبل المنافسة.",
+                titleShowroom: "السيارات المتوفرة حالياً",
+                badgeJustSold: "بيعت للتو",
+                badgeSold: "بيعت",
+                footerText: "© 2026 محل عمر وعبد الغني. تجديد السيارات المغربية بعناية فائقة.",
+                tagline: "شراء • تنظيف • إصلاح • بيع"
+            }
+        };
+
+        function setLanguage(lang) {
+            // Update active state on language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const data = translations[lang];
+            
+            // Apply layout direction (LTR or RTL)
+            document.documentElement.setAttribute('dir', data.dir);
+            document.documentElement.setAttribute('lang', lang);
+
+            // Update UI Content
+            document.getElementById('hero-title').innerText = data.heroTitle;
+            document.getElementById('hero-desc').innerText = data.heroDesc;
+            document.getElementById('title-process').innerText = data.titleProcess;
+            document.getElementById('step1-title').innerText = data.step1Title;
+            document.getElementById('step1-desc').innerText = data.step1Desc;
+            document.getElementById('step2-title').innerText = data.step2Title;
+            document.getElementById('step2-desc').innerText = data.step2Desc;
+            document.getElementById('step3-title').innerText = data.step3Title;
+            document.getElementById('step3-desc').innerText = data.step3Desc;
+            document.getElementById('title-showroom').innerText = data.titleShowroom;
+            document.getElementById('badge-justsold').innerText = data.badgeJustSold;
+            document.getElementById('footer-text').innerText = data.footerText;
+            document.getElementById('nav-tagline').innerText = data.tagline;
+
+            // Update all generic sold out badges
+            document.querySelectorAll('.btn-sold-text').forEach(badge => {
+                badge.innerText = data.badgeSold;
+            });
+        }
+    </script>
+</body>
+</html>
